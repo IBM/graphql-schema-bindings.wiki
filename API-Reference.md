@@ -140,7 +140,7 @@ getNameOf(data) {
 Provide a default value for a method argument provided by GraphQL. This is only necessary if you want to expose this default value as metadata (e.g. in graphiQL). This does not work to provide defaults for input types.
 
 ```javascript
-resources(@arg(Sort) @defaultValue(Sort.Name) sort) {
+resources(@arg(Sort) @defaultValue("Name") sort) {
   return this.context.model.getResources(sort);
 }
 ```
