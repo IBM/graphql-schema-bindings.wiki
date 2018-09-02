@@ -81,3 +81,54 @@ createResource(@arg(() => NewResourceInput) input) {
 ```
 
 Resolution of thunk types is deferred to allow circular dependencies in the code.
+
+***
+
+### @context
+
+Mark a field on the type or an argument in a method to attach the context to. The context will be bound when a field on the type is resolved by GraphQL.
+
+```javascript
+@type
+class MyType {
+  @context context;
+
+  @field(String)
+  get name() {
+    return this.context.getName(this.id);
+  }
+}
+```
+
+```javascript
+@field(String)
+name(@context context) {
+  context.getName(this.id);
+}
+```
+
+If you need to access a field programmatically outside of GraphQL field resolution then the context should be assigned programmatically.
+
+```javascript
+@type
+class MyType {
+  @context context;
+
+  @field(String)
+  get name() {
+    return this.context.getName(this.id);
+  }
+
+  constructor(data, context) {
+    this.data = data;
+    this.context = context;
+  }
+}
+
+...
+
+getNameOf(data) {
+  const myType = new MyType(data, this.context);
+  return myType.name;
+}
+```
