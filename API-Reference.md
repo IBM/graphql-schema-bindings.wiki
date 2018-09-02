@@ -1,0 +1,83 @@
+### createSchema(queryType, mutationType?): GraphQLSchema
+
+Create a portable GraphQLSchema instance. This schema can usually be consumed by any GraphQL tool or library.
+
+**queryType** The type to use as the root Query.
+
+**mutationType** The type to use as the root Mutation.
+
+```javascript
+const schema = createSchema(Query, Mutation);
+const server = new ApolloServer({ schema });
+server.listen();
+```
+
+***
+
+### createEnum(name, target): target
+
+Enums are usually created automatically; however, the name will be generated as TypeName + FieldName + 'Enum' for the first instance referencing the enum. This may not match the name in the code so you can call this function directly to define the enum before it is used.
+
+```javascript
+const ActionTypes = createEnum('ActionTypes', {
+  Get: 'get',
+  Put: 'put',
+  Delete: 'delete',
+});
+
+...
+
+@field(ActionTypes)
+get actionType() {
+  return ActionTypes.Get;
+}
+```
+
+Example of automatically created Enum type:
+
+```javascript
+class MyType {
+  @field({ Get: 'get', Put: 'put' }) // Exports enum: MyTypeActionTypeEnum
+  get actionType() {
+    return 'get';
+  }
+}
+```
+
+***
+
+### @arg(accepts?)
+
+Mark a method argument as a GraphQL argument. If using TypeScript, the input argument can be inferred from the type declaration (when emitDecoratorMetadata is true in tsconfig).
+
+**accepts** The input type for this argument. Can be a single type, an array with a single type, or a function that returns a single type or array.
+
+single type
+```javascript
+@field(Resource)
+getResource(@arg(ID) id) {
+  return this.context.model.getResource(id);
+}
+```
+
+array type
+```javascript
+@field([Resource])
+getResources(@arg([ID]) ids = []) {
+  return ids.map(id => this.getResource(id));
+}
+```
+
+thunk type
+```javascript
+import NewResourceInput from './NewResourceInput';
+
+...
+
+@field(NewResource)
+createResource(@arg(() => NewResourceInput) input) {
+  return this.context.model.createResource(input);
+}
+```
+
+Resolution of thunk types is deferred to allow circular dependencies in the code.
