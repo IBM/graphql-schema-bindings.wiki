@@ -183,7 +183,7 @@ class Tweet {
 
 ### @field(typeRef?)
 
-Marks a class method or property as a field to be exported by GraphQL. 
+Marks a class method or property as a field to be exported by GraphQL. The type reference indicates the type returned by this field. The type can be an output type annotated with the `@type` decorator. The type can also be one of the basic types provided by this library: String, Int, Float, Boolean, or ID. The type can also be a native type: Boolean, String, or Number (Float). The type can also be an array of values indicated by the following syntax: `[Type]` (e.g. an array of numbers is annotated as `@field([Number])`). In some cases a type reference may not be immediately available, such as in the loading of circular dependencies. In these cases the return type should be wrapped in a nameless function to indicate that the type should be resolved later (e.g. `@field(() => MyType)`)
 
 **typeRef** a class, array, or nameless function returning a class or array.
 
