@@ -201,3 +201,93 @@ class User extends Type {
   }
 }
 ```
+
+***
+
+### @input
+
+Mark the class as an input type. Input types can be used as argument types or as fields of other input types.
+
+Note that the value provided to the argument is an object that matches the structure defined by the input types rather than an instance of the input type. It is recommended to construct an instance of the input type based on the input object.
+
+```javascript
+@input
+class PaginationInput {
+  @field(String) id;
+  @field(Number) limit;
+
+  constructor({ id, limit }) {
+    this.id = id;
+    this.limit = limit;
+  }
+}
+
+const Sort = createEnum('Sort', { Name: 'name' });
+
+@input
+class QueryResourcesInput {
+  @field(Sort) sort;
+  @field(PaginationInput) pagination;
+
+  constructor({ sort, pagination }) {
+    this.sort = sort;
+    this.pagination = new PaginationInput(pagination);
+  }
+}
+
+...
+
+@field([Resource])
+resources(@arg(QueryResourcesInput) input) {
+  return this.context.getResources(new QueryResourcesInput(input));
+}
+```
+
+***
+
+### @required
+
+Mark the argument or input field as required.
+
+```javascript
+getResource(@arg(ID) @required id) {
+  return this.context.getResource(id);
+}
+```
+
+***
+
+### @scalar
+
+Mark the class as a scalar type definition. A scalar type should have two static methods: `parseValue` and `serialize`. These should match the implementations for [GraphQL custom scalars](https://graphql.org/graphql-js/type/#graphqlscalartype).
+
+Scalar types can be used as input and output types.
+
+```javascript
+@scalar
+class Stringified {
+  static serialize(data) {
+    return JSON.stringify(data);
+  }
+
+  static parseValue(str) {
+    return JSON.parse(str);
+  }
+}
+```
+
+***
+
+### @type
+
+Mark the class as a GraphQL output type. Output types can be returned by other type fields. The root types (Query and Mutation) are annotated with the `@type` decorator as well.
+
+```javascript
+@type
+class Query {
+  @field(Boolean)
+  get isAlive() {
+    return true;
+  }
+}
+```
