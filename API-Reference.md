@@ -144,3 +144,60 @@ resources(@arg(Sort) @defaultValue("Name") sort) {
   return this.context.model.getResources(sort);
 }
 ```
+
+***
+
+### @deprecated(reason)
+
+Mark the field as deprecated. This adds metadata to a field to signal that the field will eventually become unavailable. 
+
+**reason** string reason for deprecation or message. Can use this to indicate alternative non-deprecated fields.
+
+```javascript
+@deprecated(`Use firstName, lastName, and fullName instead.`)
+@field(String)
+get name() {
+  return `${this.firstName} ${this.lastName}`;
+}
+```
+
+***
+
+### @description(text)
+
+Set the description metadata for a field or type.
+
+```javascript
+@type
+@description("A Twitter tweet")
+class Tweet {
+  @field(String)
+  @description("The message text of the tweet.")
+  get text() {
+    return this.data.text;
+  }
+}
+```
+
+***
+
+### @field(typeRef?)
+
+Marks a class method or property as a field to be exported by GraphQL. 
+
+**typeRef** a class, array, or nameless function returning a class or array.
+
+```javascript
+@type
+class User extends Type {
+  @field(ID)
+  get id() {
+    return this.data.id_str;
+  }
+
+  @field(() => [Tweet])
+  timeline() {
+    return this.context.getTimeline(this.id);
+  }
+}
+```
