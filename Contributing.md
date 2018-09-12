@@ -23,8 +23,9 @@ Here outlines the process for publishing new changes to the project.
 1. Merge a change into master: review and evaluate the PR, ensure all tests are passing and test coverage is acceptable, and determine the impact level of the change (major | minor | patch)*.
 2. Pull the latest master into your local clone.
 3. Run `npm version <impact level>` (e.g. `npm version patch` for bug fixes)
-4. Add a new release to GitHub via the [Releases UI](https://github.com/IBM/graphql-schema-bindings/releases) or directly [here](https://github.com/IBM/graphql-schema-bindings/releases/new)
-5. Do a sanity check and make sure all tests are passing and everything is up to date on your local clone.
-6. Run `npm publish` to update the package on npm OR notify an admin with npm write access to publish the new version for you.
+4. Push the version change to the master branch.
+5. Add a new release to GitHub via the [Releases UI](https://github.com/IBM/graphql-schema-bindings/releases) or directly [here](https://github.com/IBM/graphql-schema-bindings/releases/new)
+6. Do a sanity check and make sure all tests are passing and everything is up to date on your local clone.
+7. Run `npm publish` to update the package on npm OR notify an admin with npm write access to publish the new version for you.
 
 *A major change is an API breaking change, a minor change is addition of new features, and a patch change is bug fixes (as a general guideline).
