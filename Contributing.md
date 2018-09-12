@@ -29,3 +29,5 @@ Here outlines the process for publishing new changes to the project.
 7. Run `npm publish` to update the package on npm OR notify an admin with npm write access to publish the new version for you.
 
 *A major change is an API breaking change, a minor change is addition of new features, and a patch change is bug fixes (as a general guideline).
+
+Note that it may not always be necessary to create a new version after every change. If several bug fixes are expected in a short time period then they may be bundled into a single release.
