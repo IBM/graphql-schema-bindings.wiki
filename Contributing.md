@@ -24,7 +24,7 @@ Here outlines the process for publishing new changes to the project.
 2. Pull the latest master into your local clone.
 3. Run `npm version <impact level>` (e.g. `npm version patch` for bug fixes)
 4. Push the version change to the master branch.
-5. Add a new release to GitHub via the [Releases UI](https://github.com/IBM/graphql-schema-bindings/releases) or directly [here](https://github.com/IBM/graphql-schema-bindings/releases/new)
+5. Add a new release to GitHub via the [Releases UI](https://github.com/IBM/graphql-schema-bindings/releases) or directly [here](https://github.com/IBM/graphql-schema-bindings/releases/new). Make sure to include patch notes about the new changes since the last release.
 6. Do a sanity check and make sure all tests are passing and everything is up to date on your local clone.
 7. Run `npm publish` to update the package on npm OR notify an admin with npm write access to publish the new version for you.
 
