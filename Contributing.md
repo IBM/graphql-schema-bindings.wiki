@@ -14,6 +14,17 @@ Bugs should be reported through the [Issues](https://github.com/IBM/graphql-sche
 
 Bug fixes should be submitted as a [Pull Request](https://github.com/IBM/graphql-schema-bindings/pulls) where it will be reviewed and merged by a project admin.
 
+# Running Examples
+
+If you are making changes to the `graphql-schema-bindings` code and want to test the changes on one of the examples, you will need to install your local directory to and uninstall `graphql` from the example.
+
+From the example directory run:
+
+```
+npm uninstall graphql
+npm install ../../
+```
+
 # Admins
 
 ## Publish process
